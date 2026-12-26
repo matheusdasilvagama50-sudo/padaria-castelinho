@@ -1,0 +1,860 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fbf8f2;
+  color: #281c14;
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* CABEÇALHO */
+
+.header {
+  height: 86px;
+  padding: 0 max(6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #21150f;
+  color: #fff;
+  position: relative;
+  z-index: 5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #bd9256;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #d8b477;
+  font: 700 25px "Playfair Display", serif;
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.brand-name small {
+  display: block;
+  color: #c6b9ad;
+  font-size: 10px;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+.nav {
+  display: flex;
+  gap: 32px;
+  color: #e4d9cd;
+  font-size: 12px;
+}
+
+.nav a:hover {
+  color: #e6bd7a;
+}
+
+.header-button {
+  background: #c99b5d;
+  color: #21150f;
+  padding: 13px 18px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.header-button span {
+  margin-left: 10px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 24px;
+}
+
+/* HERO */
+
+.hero {
+  height: 660px;
+  min-height: 600px;
+  position: relative;
+  color: white;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url("https://images.unsplash.com/photo-1608198093002-ad4e005484e5?auto=format&fit=crop&w=2000&q=90") center 52%/cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22,13,8,.91) 0%,
+    rgba(27,16,9,.74) 45%,
+    rgba(27,16,9,.12) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  margin-left: max(10vw, 30px);
+  max-width: 610px;
+  padding: 55px 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d6b27a;
+  font-size: 10px;
+  letter-spacing: 2.1px;
+  font-weight: 700;
+}
+
+.eyebrow i {
+  width: 24px;
+  height: 1px;
+  background: #c69b5e;
+  display: inline-block;
+}
+
+.hero h1 {
+  font: 700 clamp(42px, 5.5vw, 68px)/1.08 "Playfair Display", serif;
+  letter-spacing: -1.5px;
+  margin: 23px 0;
+}
+
+.hero h1 em {
+  font-weight: 600;
+  color: #d5ad72;
+}
+
+.hero-content > p {
+  color: #e1d9d0;
+  max-width: 440px;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  margin-top: 30px;
+}
+
+.btn-gold {
+  background: #c99b5d;
+  color: #24170f;
+  padding: 16px 22px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: .2s;
+}
+
+.btn-gold:hover,
+.header-button:hover {
+  background: #e0b978;
+  transform: translateY(-2px);
+}
+
+.whatsapp-symbol {
+  font-size: 17px;
+}
+
+.link-light {
+  font-size: 12px;
+  color: #fff;
+}
+
+.link-light b {
+  color: #d5ad72;
+  margin-left: 8px;
+}
+
+.hero-address {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 62px;
+  color: #d5ad72;
+}
+
+.hero-address > span {
+  font-size: 25px;
+}
+
+.hero-address b,
+.hero-address small {
+  display: block;
+}
+
+.hero-address b {
+  font-size: 11px;
+  color: #fff;
+}
+
+.hero-address small {
+  font-size: 10px;
+  color: #c9bdb2;
+  margin-top: 5px;
+}
+
+.hero-stamp {
+  position: absolute;
+  right: 9%;
+  bottom: 12%;
+  border: 1px solid rgba(229,195,143,.65);
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f2d5a5;
+  transform: rotate(8deg);
+}
+
+.hero-stamp span {
+  font-size: 26px;
+}
+
+.hero-stamp b {
+  font: 600 13px/1.35 "Playfair Display", serif;
+}
+
+/* SEÇÕES */
+
+.section {
+  max-width: 1160px;
+  margin: auto;
+  padding: 105px 30px;
+}
+
+/* SOBRE */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.intro-photo {
+  height: 440px;
+  position: relative;
+}
+
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-note {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: #fff;
+  padding: 13px 18px;
+  font: 600 13px "Playfair Display", serif;
+}
+
+.eyebrow.dark {
+  color: #987044;
+}
+
+.section h2,
+.reviews h2 {
+  font: 700 clamp(38px, 4.5vw, 53px)/1.08 "Playfair Display", serif;
+  color: #2c2018;
+  margin: 20px 0;
+}
+
+.section h2 em,
+.reviews h2 em {
+  color: #a97942;
+}
+
+.intro-text > p,
+.section-heading > p,
+.reviews-intro > p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #75685d;
+  max-width: 450px;
+}
+
+.quick-info {
+  display: flex;
+  gap: 55px;
+  margin-top: 35px;
+  border-top: 1px solid #e5dbce;
+  padding-top: 24px;
+}
+
+.quick-info b,
+.quick-info small {
+  display: block;
+}
+
+.quick-info b {
+  font: 700 22px "Playfair Display", serif;
+  color: #986c3d;
+}
+
+.quick-info small {
+  font-size: 10px;
+  color: #817469;
+  margin-top: 5px;
+}
+
+/* SABORES */
+
+.flavors {
+  background: #261a13;
+  color: #fff;
+}
+
+.flavors .section {
+  padding-top: 95px;
+  padding-bottom: 95px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  color: #fff;
+}
+
+.section-heading > p {
+  max-width: 280px;
+  color: #c8b9aa;
+  margin-bottom: 27px;
+}
+
+.flavor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.flavor-card {
+  background: #34251b;
+  overflow: hidden;
+}
+
+.flavor-card img {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s;
+}
+
+.flavor-card:hover img {
+  transform: scale(1.04);
+}
+
+.flavor-card > div {
+  padding: 24px;
+}
+
+.flavor-card small {
+  color: #d0a66d;
+  letter-spacing: 1.5px;
+  font-size: 9px;
+}
+
+.flavor-card h3 {
+  font: 600 23px "Playfair Display", serif;
+  margin: 10px 0;
+}
+
+.flavor-card p {
+  color: #c7b8aa;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.disclaimer {
+  font-size: 10px;
+  color: #a99a8c;
+  margin-top: 20px;
+}
+
+/* AVALIAÇÕES */
+
+.reviews {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 85px;
+  align-items: start;
+}
+
+.reviews-intro {
+  position: sticky;
+  top: 30px;
+}
+
+.reviews-intro > p {
+  max-width: 350px;
+}
+
+.google-link {
+  display: inline-block;
+  margin-top: 15px;
+  color: #986c3d;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #c7a477;
+  padding-bottom: 5px;
+}
+
+.review-list {
+  display: grid;
+  gap: 14px;
+}
+
+.review {
+  background: #fff;
+  padding: 25px 28px;
+  border: 1px solid #eee5d9;
+  box-shadow: 0 10px 30px rgba(55,36,20,.035);
+}
+
+.stars {
+  color: #d29a43;
+  letter-spacing: 3px;
+  font-size: 16px;
+}
+
+.review blockquote {
+  font: 600 18px/1.5 "Playfair Display", serif;
+  margin: 13px 0 19px;
+  color: #39291e;
+}
+
+.reviewer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.reviewer > span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #eee3d4;
+  color: #8c653b;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.reviewer b {
+  font-size: 11px;
+}
+
+.reviewer small {
+  display: block;
+  font-size: 9px;
+  color: #9b8c7d;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* LOCALIZAÇÃO */
+
+.visit {
+  background:
+    linear-gradient(90deg, rgba(28,17,10,.92), rgba(28,17,10,.75)),
+    url("https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+  color: white;
+}
+
+.visit-content {
+  max-width: 1160px;
+  margin: auto;
+  padding: 90px 30px;
+}
+
+.visit h2 {
+  font: 700 52px/1.08 "Playfair Display", serif;
+  margin: 20px 0;
+}
+
+.visit-content > p {
+  color: #ded2c7;
+  font-size: 13px;
+}
+
+.visit-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.btn-outline {
+  border: 1px solid #c8a36e;
+  padding: 15px 20px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f6e8d4;
+}
+
+.phone {
+  font-size: 11px;
+  color: #cbbba9;
+  margin-top: 28px;
+}
+
+.phone a {
+  color: #fff;
+}
+
+/* RODAPÉ */
+
+footer {
+  background: #1b110c;
+  color: #bfb1a3;
+  padding: 27px max(6vw, 24px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d7b27a;
+  font: 700 20px "Playfair Display", serif;
+}
+
+.footer-brand b {
+  font: 600 12px "DM Sans", sans-serif;
+  color: #eee;
+}
+
+/* WHATSAPP FLUTUANTE */
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 8;
+  right: 24px;
+  bottom: 24px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #20c765;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 7px 22px #0003;
+  transition: .2s;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.whatsapp-float svg {
+  width: 31px;
+  height: 31px;
+  fill: white;
+}
+
+/* RESPONSIVIDADE TABLET */
+
+@media(max-width:850px) {
+
+  .header {
+    height: 72px;
+    padding: 0 22px;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    background: #21150f;
+    padding: 22px;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .nav.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: block;
+    margin-left: auto;
+    margin-right: 15px;
+  }
+
+  .header-button {
+    padding: 11px 12px;
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 620px;
+    height: auto;
+  }
+
+  .hero-content {
+    margin-left: 28px;
+    margin-right: 25px;
+    padding: 90px 0;
+  }
+
+  .hero-stamp {
+    right: 7%;
+    bottom: 5%;
+    width: 100px;
+    height: 100px;
+  }
+
+  .hero-stamp span {
+    font-size: 18px;
+  }
+
+  .hero-stamp b {
+    font-size: 10px;
+  }
+
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 42px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .intro-photo {
+    height: 330px;
+  }
+
+  .intro-text {
+    max-width: 600px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 10px;
+  }
+
+  .flavor-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .flavor-card:last-child {
+    grid-column: span 2;
+  }
+
+  .reviews {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .reviews-intro {
+    position: static;
+  }
+
+  .visit-content {
+    padding: 75px 28px;
+  }
+
+  footer {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+
+}
+
+/* RESPONSIVIDADE CELULAR */
+
+@media(max-width:540px) {
+
+  .brand-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .brand-name {
+    font-size: 12px;
+  }
+
+  .brand-name small {
+    font-size: 9px;
+  }
+
+  .header-button {
+    font-size: 0;
+    padding: 12px;
+  }
+
+  .header-button span {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .hero {
+    min-height: 610px;
+  }
+
+  .hero-content {
+    margin-left: 23px;
+    padding: 70px 0;
+  }
+
+  .hero h1 {
+    font-size: 47px;
+  }
+
+  .hero-content > p {
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .hero-address {
+    margin-top: 45px;
+  }
+
+  .hero-stamp {
+    display: none;
+  }
+
+  .section {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .intro-photo {
+    height: 270px;
+  }
+
+  .section h2,
+  .reviews h2 {
+    font-size: 39px;
+  }
+
+  .quick-info {
+    gap: 35px;
+  }
+
+  .flavors .section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+
+  .flavor-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .flavor-card:last-child {
+    grid-column: auto;
+  }
+
+  .flavor-card img {
+    height: 210px;
+  }
+
+  .review {
+    padding: 22px;
+  }
+
+  .review blockquote {
+    font-size: 16px;
+  }
+
+  .visit h2 {
+    font-size: 43px;
+  }
+
+  .visit-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .visit-actions a {
+    text-align: center;
+  }
+
+  .phone {
+    margin-top: 22px;
+  }
+
+  footer {
+    padding: 25px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .whatsapp-float {
+    right: 17px;
+    bottom: 17px;
+    width: 54px;
+    height: 54px;
+  }
+
+}
+
